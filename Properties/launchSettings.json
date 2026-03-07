@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Otho (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Otho (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
