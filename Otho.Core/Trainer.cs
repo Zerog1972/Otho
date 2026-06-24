@@ -4,34 +4,40 @@ using System.Threading.Tasks;
 namespace Otho
 {
     /// <summary>
-    /// Classe responsable de l'entraÓnement de l'IA via un algorithme gÈnÈtique simple.
-    /// Fait s'affronter des versions mutÈes des poids pour trouver une meilleure stratÈgie.
+    /// Classe responsable de l'entra√Ænement de l'IA Othello via un algorithme g√©n√©tique simple.
+    /// Fait s'affronter des versions mut√©es des poids de l'IA (Minimax) pour trouver
+    /// une meilleure strat√©gie d'√©valuation positionnelle.
+    /// Le champion en titre affronte un challenger mut√© sur une s√©rie de parties.
+    /// Si le challenger gagne plus de parties, il devient le nouveau champion.
     /// </summary>
     public class Trainer
     {
+        /// <summary>G√©n√©rateur de nombres al√©atoires pour les mutations.</summary>
         private Random rng = new Random();
 
         /// <summary>
-        /// Lance une session d'entraÓnement sur un nombre dÈfini de parties.
+        /// Lance une session d'entra√Ænement sur un nombre d√©fini de parties.
+        /// √Ä chaque g√©n√©ration, une mutation al√©atoire des poids est test√©e contre
+        /// les poids du champion actuel sur plusieurs parties (en alternant les couleurs).
         /// </summary>
-        /// <param name="totalGames">Nombre total de parties ‡ simuler.</param>
-        /// <param name="progressCallback">Action appelÈe pour rapporter la progression (texte).</param>
-        /// <returns>La meilleure matrice de poids trouvÈe.</returns>
+        /// <param name="totalGames">Nombre total de parties √† simuler.</param>
+        /// <param name="progressCallback">Action appel√©e pour rapporter la progression sous forme de texte.</param>
+        /// <returns>La meilleure matrice de poids 8x8 trouv√©e pendant l'entra√Ænement.</returns>
         public async Task<int[,]> RunTraining(int totalGames, Action<string> progressCallback)
         {
-            // Commence avec les meilleurs poids actuels
+            // Initialise le champion avec les meilleurs poids actuels de l'IA
             int[,] currentBestWeights = (int[,])OthelloAI.Weights.Clone();
             int gamesPlayed = 0;
             int generation = 1;
 
-            // Nombre de parties par gÈnÈration (match confrontation)
-            int gamesPerMatch = 10; // 5 parties Noir, 5 parties Blanc
-            
+            // Nombre de parties par g√©n√©ration (match de confrontation)
+            int gamesPerMatch = 10; // 5 parties en Noir, 5 parties en Blanc
+
             while (gamesPlayed < totalGames)
             {
-                // CrÈe un challenger avec des mutations alÈatoires
+                // Cr√©e un challenger en appliquant des mutations al√©atoires aux poids du champion
                 int[,] challengerWeights = Mutate(currentBestWeights);
-                
+
                 int challengerWins = 0;
                 int bestWins = 0;
                 int draws = 0;
@@ -40,50 +46,52 @@ namespace Otho
 
                 for (int match = 0; match < gamesPerMatch; match++)
                 {
-                    // Alterne les couleurs : Pair = Le Champion est Noir, Impair = Le Champion est Blanc
+                    // Alterne les couleurs pour √©viter le biais de la premi√®re main :
+                    // Pair = Le champion joue Noir, Impair = Le champion joue Blanc
                     bool bestIsBlack = match % 2 == 0;
-                    
+
                     var game = new OthelloGame();
-                    
+
                     while (!game.IsGameOver)
                     {
                         var player = game.CurrentTurn;
                         int[,] activeWeights;
-                        
-                        // DÈtermine quels poids utiliser pour le joueur actuel
+
+                        // D√©termine quels poids utiliser pour le joueur actuel
                         if (player == Disk.Black)
                             activeWeights = bestIsBlack ? currentBestWeights : challengerWeights;
                         else
                             activeWeights = bestIsBlack ? challengerWeights : currentBestWeights;
 
-                        // Utilise une profondeur de 2 pour la rapiditÈ de l'entraÓnement
+                        // Utilise une profondeur de 2 pour acc√©l√©rer l'entra√Ænement
                         var move = await OthelloAI.GetBestMoveAsync(game, 2, activeWeights);
-                        
+
                         if (move != null)
                         {
                             game.MakeMove(move.Item1, move.Item2);
                         }
                         else
                         {
-                            // Cas de blocage ou fin de partie non dÈtectÈe
+                            // Si aucun coup n'est disponible, v√©rifie si le jeu est vraiment bloqu√©
                             if (!game.HasValidMoves(game.CurrentTurn))
                             {
-                                // Force l'arrÍt si on est bloquÈ
-                                break; 
+                                break; // Force l'arr√™t de la partie
                             }
                         }
                     }
 
+                    // Compte les scores de la partie
                     var scores = game.GetScore();
                     if (bestIsBlack)
                     {
+                        // Le champion est Noir
                         if (scores.Black > scores.White) bestWins++;
                         else if (scores.White > scores.Black) challengerWins++;
                         else draws++;
                     }
                     else
                     {
-                        // Le Champion est Blanc
+                        // Le champion est Blanc
                         if (scores.White > scores.Black) bestWins++;
                         else if (scores.Black > scores.White) challengerWins++;
                         else draws++;
@@ -91,13 +99,13 @@ namespace Otho
 
                     gamesPlayed++;
                     if (gamesPlayed >= totalGames) break;
-                    
+
                     progressCallback?.Invoke($"Gen {generation}: Game {match+1}/{gamesPerMatch} - Global: {gamesPlayed}/{totalGames} | Best: {bestWins} Challenger: {challengerWins}");
                 }
 
+                // Si le challenger a gagn√© plus de parties que le champion, il prend sa place
                 if (challengerWins > bestWins)
                 {
-                    // Le Challenger gagne et devient le nouveau champion
                     currentBestWeights = challengerWeights;
                     progressCallback?.Invoke($"Gen {generation} Result: Challenger IMPROVED! ({challengerWins} - {bestWins})");
                 }
@@ -113,19 +121,23 @@ namespace Otho
         }
 
         /// <summary>
-        /// Applique des mutations alÈatoires lÈgËres sur une matrice de poids.
+        /// Applique des mutations al√©atoires l√©g√®res sur une matrice de poids 8x8.
+        /// La mutation modifie entre 1 et 4 poids al√©atoires en ajoutant ou retirant
+        /// une valeur comprise entre -10 et 10 √† chaque poids s√©lectionn√©.
         /// </summary>
+        /// <param name="source">Matrice de poids source √† muter.</param>
+        /// <returns>Nouvelle matrice de poids mut√©e.</returns>
         private int[,] Mutate(int[,] source)
         {
             int[,] mutated = (int[,])source.Clone();
-            int mutations = rng.Next(1, 5); // Change 1 ‡ 4 poids
+            int mutations = rng.Next(1, 5); // Entre 1 et 4 poids seront modifi√©s
 
             for (int i = 0; i < mutations; i++)
             {
                 int r = rng.Next(8);
                 int c = rng.Next(8);
-                
-                // Ajoute du bruit entre -10 et 10
+
+                // Ajoute un bruit al√©atoire entre -10 et +10
                 int delta = rng.Next(-10, 11);
                 mutated[r, c] += delta;
             }

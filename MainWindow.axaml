@@ -1,38 +1,82 @@
+<!-- Fenêtre principale du jeu Otho (Othello/Reversi).
+     Contient la barre de contrôle en haut et le plateau de jeu 8x8 en dessous.
+     Refonte visuelle : thème sombre, plateau avec relief, style moderne. -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Otho.MainWindow"
         Title="Otho"
-        Width="860" Height="580">
+        Width="860" Height="600"
+        WindowStartupLocation="CenterScreen">
 
-    <Grid>
+    <Grid Margin="0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="10">
-            <ComboBox x:Name="GameModeCombo" SelectedIndex="0" VerticalAlignment="Center" Width="200" Margin="4">
-                <ComboBoxItem Content="2 Players"/>
-                <ComboBoxItem Content="1 Player (Play as Black)"/>
-                <ComboBoxItem Content="1 Player (Play as White)"/>
-            </ComboBox>
-            <ComboBox x:Name="AiEngineCombo" SelectedIndex="0" VerticalAlignment="Center" Width="175" Margin="4">
-                <ComboBoxItem Content="AI: Local Minimax"/>
-                <ComboBoxItem Content="AI: Local Ollama"/>
-            </ComboBox>
-            <TextBlock x:Name="StatusText" FontSize="16" VerticalAlignment="Center" Text="Turn: Black" Margin="6,4"/>
-            <TextBlock x:Name="ScoreText" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Text="Black: 2 - White: 2" Margin="6,4"/>
-            <Button x:Name="ResetButton" Content="New Game" Click="ResetButton_Click" Margin="4"/>
-            <Button x:Name="AutoPlayButton" Content="Auto Play" Click="AutoPlayButton_Click" Margin="4"/>
-            <Button x:Name="BenchmarkButton" Content="Benchmark (10x)" Click="BenchmarkButton_Click" Margin="4"/>
-            <Button x:Name="TrainButton" Content="Train AI (1000 games)" Click="TrainButton_Click" Margin="4"/>
-        </WrapPanel>
+        <!-- Barre d'outils -->
+        <Border Grid.Row="0" Background="#16213E"
+                BorderBrush="#2A3A5A" BorderThickness="0,0,0,2"
+                Padding="8,6">
+            <WrapPanel HorizontalAlignment="Center">
+                <!-- Mode de jeu -->
+                <Border BorderBrush="#FFFFFF20" BorderThickness="1" CornerRadius="4" Margin="4,0" Padding="2">
+                    <ComboBox x:Name="GameModeCombo" SelectedIndex="0" VerticalAlignment="Center" Width="165"
+                              BorderThickness="0" Background="Transparent">
+                        <ComboBoxItem Content="2 Players" Foreground="#E8E8E8"/>
+                        <ComboBoxItem Content="1P (Black)" Foreground="#E8E8E8"/>
+                        <ComboBoxItem Content="1P (White)" Foreground="#E8E8E8"/>
+                    </ComboBox>
+                </Border>
 
-        <!-- Board Container: 9x9 grid (1 header + 8 game rows/cols) -->
-        <Grid x:Name="BoardContainer" Grid.Row="1"
-              HorizontalAlignment="Center" VerticalAlignment="Center"
-              Margin="20" Width="460" Height="460"
-              Background="Green">
-        </Grid>
+                <!-- Moteur IA -->
+                <Border BorderBrush="#FFFFFF20" BorderThickness="1" CornerRadius="4" Margin="4,0" Padding="2">
+                    <ComboBox x:Name="AiEngineCombo" SelectedIndex="0" VerticalAlignment="Center" Width="150"
+                              BorderThickness="0" Background="Transparent">
+                        <ComboBoxItem Content="Minimax AI" Foreground="#E8E8E8"/>
+                        <ComboBoxItem Content="Ollama AI" Foreground="#E8E8E8"/>
+                    </ComboBox>
+                </Border>
+
+                <!-- Séparateur -->
+                <Rectangle Width="1" Height="28" Fill="#FFFFFF30" Margin="6,0" VerticalAlignment="Center"/>
+
+                <!-- Tour actuel -->
+                <Border CornerRadius="4" Background="#FFFFFF15" Padding="8,4" Margin="4,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusText" FontSize="14" FontWeight="Bold" Foreground="#E8E8E8"
+                               VerticalAlignment="Center" Text="Turn: Black"/>
+                </Border>
+
+                <!-- Score -->
+                <Border CornerRadius="4" Background="#FFFFFF10" Padding="8,4" Margin="4,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="ScoreText" FontSize="13" FontWeight="SemiBold" Foreground="#E8E8E8"
+                               VerticalAlignment="Center" Text="Black: 2 - White: 2"/>
+                </Border>
+
+                <!-- Séparateur -->
+                <Rectangle Width="1" Height="28" Fill="#FFFFFF30" Margin="6,0" VerticalAlignment="Center"/>
+
+                <!-- Boutons -->
+                <Button x:Name="ResetButton" Content="New Game" Click="ResetButton_Click" Margin="3,0"/>
+                <Button x:Name="AutoPlayButton" Content="Auto Play" Click="AutoPlayButton_Click" Margin="3,0"/>
+                <Button x:Name="BenchmarkButton" Content="Benchmark" Click="BenchmarkButton_Click" Margin="3,0"/>
+                <Button x:Name="TrainButton" Content="Train AI" Click="TrainButton_Click" Margin="3,0"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Zone centrale -->
+        <Border Grid.Row="1" Background="#1A1A2E">
+            <!-- Plateau centré avec bordure verte -->
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                    CornerRadius="6" Background="#006400"
+                    BorderBrush="#003300" BorderThickness="3"
+                    Width="470" Height="470">
+                <Grid x:Name="BoardContainer"
+                      Margin="0"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                      Background="Transparent">
+                </Grid>
+            </Border>
+        </Border>
     </Grid>
 </Window>

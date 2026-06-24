@@ -1,18 +1,16 @@
 # Otho
 
-Application Othello en `C#` / `.NET 8` avec interface `WinUI 3`, IA locale `Minimax` et option IA locale via `Ollama`.
+Application Othello en `C#` / `.NET 9` avec interface `Avalonia UI`, IA locale `Minimax` et option IA locale via `Ollama`.
 
 ## Projets
 
-- `Otho` : application WinUI (interface utilisateur)
+- `Otho` : application Avalonia UI (interface utilisateur)
 - `Otho.Core` : logique du jeu et IA
 - `Otho.Tests` : tests unitaires (`xUnit`)
 
-## Prérequis
+## PrÃ©requis
 
-- SDK `.NET 8`
-- Windows 10/11 (pour WinUI)
-- Visual Studio 2022 avec workload Windows App SDK
+- SDK `.NET 9`
 - (Optionnel) `Ollama` local pour jouer avec un LLM
 
 ## Build
@@ -28,27 +26,34 @@ dotnet build
 dotnet test Otho.Tests/Otho.Tests.csproj
 ```
 
-## Exécuter l'application
+## ExÃ©cuter l'application
 
-Depuis Visual Studio : définir `Otho` comme projet de démarrage puis lancer.
+```bash
+dotnet run --project Otho/Otho.csproj
+```
 
 ## IA Ollama (optionnel)
 
-L’application interroge l’API locale Ollama : `http://127.0.0.1:11434`.
+Lâ€™application interroge lâ€™API locale Ollama : `http://127.0.0.1:11434`.
 
 Exemple :
 
 ```bash
-ollama pull mistral
-ollama run mistral
+ollama pull qwen2.5:14b-instruct
+ollama run qwen2.5:14b-instruct
 ```
 
-Ensuite, dans l’UI, sélectionner `AI: Local Ollama`.
+Ensuite, dans lâ€™UI, sÃ©lectionner `AI: Local Ollama`.
 
-## Entraînement
+## Modes de jeu
 
-L’entraînement met à jour les poids en mémoire puis les sauvegarde dans :
+- **2 Players** : deux joueurs humains
+- **1 Player (Play as Black)** : humain contre IA (Noir)
+- **1 Player (Play as White)** : humain contre IA (Blanc)
 
-- `Documents/OthelloBestWeights.txt`
+## EntraÃ®nement
 
-Aucune mise à jour directe de `OthelloAI.cs` n’est faite.
+L'entraÃ®nement utilise un algorithme gÃ©nÃ©tique simple pour optimiser les poids de l'IA Minimax.
+Cliquer sur "Train AI" depuis l'interface pour lancer 100 parties d'entraÃ®nement.
+
+Les poids optimisÃ©s sont conservÃ©s en mÃ©moire pour la session en cours.

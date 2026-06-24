@@ -1,7 +1,103 @@
+<!-- Fichier de configuration de l'application Avalonia pour Otho.
+     Définit les styles, les ressources et le thème visuel de toute l'application. -->
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Otho.App">
+    <Application.Resources>
+        <!-- Pinceaux de couleurs (préférés à Color pour Foreground/Background) -->
+        <SolidColorBrush x:Key="TextBrush" Color="#E8E8E8"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#A0A0A0"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#16213E"/>
+        <SolidColorBrush x:Key="ControlBrush" Color="#0F3460"/>
+        <SolidColorBrush x:Key="DarkBackgroundBrush" Color="#1A1A2E"/>
+
+        <!-- Pinceau du plateau -->
+        <LinearGradientBrush x:Key="BoardBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#005500"/>
+            <GradientStop Offset="0.5" Color="#006400"/>
+            <GradientStop Offset="1.0" Color="#004D00"/>
+        </LinearGradientBrush>
+
+        <!-- Dégradé pion Noir -->
+        <RadialGradientBrush x:Key="BlackPieceGradient" Center="0.35,0.35" RadiusX="65%" RadiusY="65%">
+            <GradientStop Offset="0.0" Color="#3A3A3A"/>
+            <GradientStop Offset="0.5" Color="#1A1A1A"/>
+            <GradientStop Offset="1.0" Color="#000000"/>
+        </RadialGradientBrush>
+
+        <!-- Dégradé pion Blanc -->
+        <RadialGradientBrush x:Key="WhitePieceGradient" Center="0.35,0.35" RadiusX="65%" RadiusY="65%">
+            <GradientStop Offset="0.0" Color="#FFFFFF"/>
+            <GradientStop Offset="0.5" Color="#F0F0F0"/>
+            <GradientStop Offset="1.0" Color="#D0D0D0"/>
+        </RadialGradientBrush>
+
+        <!-- Dégradé pour les coups valides (pastille) -->
+        <RadialGradientBrush x:Key="ValidMoveIndicator" Center="0.5,0.5" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#80FFD700"/>
+            <GradientStop Offset="0.7" Color="#60FFD700"/>
+            <GradientStop Offset="1.0" Color="#00FFD700"/>
+        </RadialGradientBrush>
+    </Application.Resources>
+
     <Application.Styles>
         <FluentTheme />
+
+        <!-- Style des boutons -->
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#0F3460"/>
+            <Setter Property="Foreground" Value="#E8E8E8"/>
+            <Setter Property="BorderBrush" Value="#2A4A7F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button:hover">
+            <Setter Property="Background" Value="#1A4F8A"/>
+        </Style>
+        <Style Selector="Button:pressed">
+            <Setter Property="Background" Value="#0D3060"/>
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Opacity" Value="0.5"/>
+        </Style>
+
+        <!-- Style des ComboBox (apparence) -->
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#0F3460"/>
+            <Setter Property="Foreground" Value="#E8E8E8"/>
+            <Setter Property="BorderBrush" Value="#2A4A7F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <!-- Style des éléments de liste déroulante dans ComboBox -->
+        <Style Selector="ComboBoxItem">
+            <Setter Property="Background" Value="#0F3460"/>
+            <Setter Property="Foreground" Value="#E8E8E8"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style Selector="ComboBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1A4F8A"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="ComboBoxItem:pointerover">
+            <Setter Property="Background" Value="#1A4F8A"/>
+        </Style>
+
+        <!-- Style des TextBlock -->
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#E8E8E8"/>
+        </Style>
+
+        <!-- Style de la fenêtre -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#1A1A2E"/>
+        </Style>
     </Application.Styles>
 </Application>
