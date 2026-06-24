@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Otho.MainWindow"
+        Title="Otho"
+        Width="860" Height="580">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="10">
+            <ComboBox x:Name="GameModeCombo" SelectedIndex="0" VerticalAlignment="Center" Width="200" Margin="4">
+                <ComboBoxItem Content="2 Players"/>
+                <ComboBoxItem Content="1 Player (Play as Black)"/>
+                <ComboBoxItem Content="1 Player (Play as White)"/>
+            </ComboBox>
+            <ComboBox x:Name="AiEngineCombo" SelectedIndex="0" VerticalAlignment="Center" Width="175" Margin="4">
+                <ComboBoxItem Content="AI: Local Minimax"/>
+                <ComboBoxItem Content="AI: Local Ollama"/>
+            </ComboBox>
+            <TextBlock x:Name="StatusText" FontSize="16" VerticalAlignment="Center" Text="Turn: Black" Margin="6,4"/>
+            <TextBlock x:Name="ScoreText" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Text="Black: 2 - White: 2" Margin="6,4"/>
+            <Button x:Name="ResetButton" Content="New Game" Click="ResetButton_Click" Margin="4"/>
+            <Button x:Name="AutoPlayButton" Content="Auto Play" Click="AutoPlayButton_Click" Margin="4"/>
+            <Button x:Name="BenchmarkButton" Content="Benchmark (10x)" Click="BenchmarkButton_Click" Margin="4"/>
+            <Button x:Name="TrainButton" Content="Train AI (1000 games)" Click="TrainButton_Click" Margin="4"/>
+        </WrapPanel>
+
+        <!-- Board Container: 9x9 grid (1 header + 8 game rows/cols) -->
+        <Grid x:Name="BoardContainer" Grid.Row="1"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              Margin="20" Width="460" Height="460"
+              Background="Green">
+        </Grid>
+    </Grid>
+</Window>
