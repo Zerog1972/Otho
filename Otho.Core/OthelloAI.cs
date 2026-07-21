@@ -30,7 +30,7 @@ namespace Otho
         /// <param name="depth">Profondeur de recherche (d�faut: 4).</param>
         /// <param name="customWeights">Poids personnalis�s optionnels (pour l'entra�nement).</param>
         /// <returns>Les coordonn�es du meilleur coup (Row, Col).</returns>
-        public static async Task<Tuple<int, int>?> GetBestMoveAsync(OthelloGame game, int depth = 4, int[,] customWeights = null)
+        public static async Task<Tuple<int, int>?> GetBestMoveAsync(OthelloGame game, int depth = 4, int[,]? customWeights = null)
         {
             // Ex�cute sur un thread s�par� pour ne pas figer l'interface utilisateur
             return await Task.Run(() => GetBestMoveAlgorithm(game, depth, customWeights ?? Weights));

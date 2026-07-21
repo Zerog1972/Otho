@@ -20,18 +20,18 @@ using Windows.Storage.Pickers;
 using WinRT.Interop;
 
 // Pour en savoir plus sur WinUI, la structure du projet WinUI,
-// et plus sur nos modèles de projet, voir : http://aka.ms/winui-project-info.
+// et plus sur nos modï¿½les de projet, voir : http://aka.ms/winui-project-info.
 
 namespace Otho
 {
     /// <summary>
-    /// Une fenêtre vide qui peut être utilisée seule ou navigée à l'intérieur d'un Frame.
+    /// Une fenï¿½tre vide qui peut ï¿½tre utilisï¿½e seule ou navigï¿½e ï¿½ l'intï¿½rieur d'un Frame.
     /// Contient l'interface utilisateur principale du jeu Othello.
     /// </summary>
-    public sealed partial class MainWindow : Window
+        public sealed partial class MainWindow : Window
     {
         private OthelloGame game;
-        private Button[,] buttons;
+        private Button[,] buttons = null!;
         private bool isAutoPlaying = false;
         
         // Nouveaux drapeaux pour le mode Joueur vs IA (PvE)
@@ -53,7 +53,7 @@ namespace Otho
         }
 
         /// <summary>
-        /// Crée dynamiquement la grille de boutons 8x8 pour le plateau.
+        /// Crï¿½e dynamiquement la grille de boutons 8x8 pour le plateau.
         /// </summary>
         private void CreateBoard()
         {
@@ -130,14 +130,14 @@ namespace Otho
                         btn.VerticalAlignment = VerticalAlignment.Stretch;
                         btn.Margin = new Thickness(1);
                         btn.Tag = new Tuple<int, int>(gameR, gameC);
-                        btn.Padding = new Thickness(0); // Supprime le padding pour éviter de tronquer les pions
+                        btn.Padding = new Thickness(0); // Supprime le padding pour ï¿½viter de tronquer les pions
                         btn.HorizontalContentAlignment = HorizontalAlignment.Center;
                         btn.VerticalContentAlignment = VerticalAlignment.Center;
                         btn.Click += Cell_Click;
                         
                         // Ajustements de style pour rendre l'interface plus propre
                         // Note : Les styles des boutons WinUI sont complexes, surcharger le background fonctionne 
-                        // mais les états de survol restent par défaut.
+                        // mais les ï¿½tats de survol restent par dï¿½faut.
                         btn.Background = new SolidColorBrush(Colors.Transparent); 
                         
                         // Add border for grid lines visual
@@ -153,7 +153,7 @@ namespace Otho
         }
 
         /// <summary>
-        /// Gère le clic sur une case du plateau.
+        /// Gï¿½re le clic sur une case du plateau.
         /// </summary>
         private async void Cell_Click(object sender, RoutedEventArgs e)
         {
@@ -161,14 +161,14 @@ namespace Otho
 
             if (sender is Button btn && btn.Tag is Tuple<int, int> pos)
             {
-                // Vérifie si c'est au tour de l'humain en mode PvE
+                // Vï¿½rifie si c'est au tour de l'humain en mode PvE
                 if (isVsComputer && game.CurrentTurn == computerColor) return;
 
                 if (game.MakeMove(pos.Item1, pos.Item2))
                 {
                     UpdateBoard();
 
-                    // Si PvE, déclenche l'IA
+                    // Si PvE, dï¿½clenche l'IA
                     if (isVsComputer && !game.IsGameOver)
                     {
                         await RunAiSequence();
@@ -178,7 +178,7 @@ namespace Otho
         }
 
         /// <summary>
-        /// Séquence de jeu de l'IA (gère potentiellement plusieurs tours si l'humain passe).
+        /// Sï¿½quence de jeu de l'IA (gï¿½re potentiellement plusieurs tours si l'humain passe).
         /// </summary>
         private async Task RunAiSequence()
         {
@@ -194,17 +194,17 @@ namespace Otho
                  
                  isAiThinking = false;
                  
-                 // Petit délai pour rendre le jeu plus naturel
+                 // Petit dï¿½lai pour rendre le jeu plus naturel
                  await Task.Delay(300);
              }
 
-             // Une fois la séquence IA terminée (c'est au tour de l'humain ou fin de partie),
-             // on met à jour le plateau une dernière fois pour afficher les aides (points gris)
+             // Une fois la sï¿½quence IA terminï¿½e (c'est au tour de l'humain ou fin de partie),
+             // on met ï¿½ jour le plateau une derniï¿½re fois pour afficher les aides (points gris)
              // maintenant que isAiThinking est faux.
              UpdateBoard();
         }
 
-        private async void ResetButton_Click(object sender, RoutedEventArgs e)
+        private async void ResetButton_Click(object? sender, RoutedEventArgs? e)
         {
             isAutoPlaying = false;
             isAiThinking = false;
@@ -243,7 +243,7 @@ namespace Otho
             if (isAutoPlaying) return;
             isAutoPlaying = true;
             
-            // Permet de redémarrer si le jeu est déjà fini
+            // Permet de redï¿½marrer si le jeu est dï¿½jï¿½ fini
             if (game.IsGameOver)
             {
                 game.Initialize();
@@ -265,7 +265,7 @@ namespace Otho
         {
             if (isAutoPlaying) return;
             isAutoPlaying = true;
-            BenchmarkButton.IsEnabled = false; // Désactive le bouton pendant l'exécution
+            BenchmarkButton.IsEnabled = false; // Dï¿½sactive le bouton pendant l'exï¿½cution
 
             int blackWins = 0;
             int whiteWins = 0;
@@ -278,13 +278,13 @@ namespace Otho
                 
                 // Initialise une nouvelle partie
                 game.Initialize();
-                UpdateBoard(); // Affiche l'état de départ
-                await Task.Yield(); // Rend la main à l'UI pour afficher le texte
+                UpdateBoard(); // Affiche l'ï¿½tat de dï¿½part
+                await Task.Yield(); // Rend la main ï¿½ l'UI pour afficher le texte
 
-                // Joue jusqu'à la fin
+                // Joue jusqu'ï¿½ la fin
                 while (!game.IsGameOver)
                 {
-                    // Pas de délai artificiel pour vitesse maximale
+                    // Pas de dï¿½lai artificiel pour vitesse maximale
                     var bestMove = await OthelloAI.GetBestMoveAsync(game, 4);
                     if (bestMove != null)
                     {
@@ -295,7 +295,7 @@ namespace Otho
                          // Gestion du cas de blocage
                          if (!game.HasValidMoves(game.CurrentTurn))
                          {
-                             // Si bloqué, on sort pour éviter la boucle infinie
+                             // Si bloquï¿½, on sort pour ï¿½viter la boucle infinie
                              break; 
                          }
                     }
@@ -307,7 +307,7 @@ namespace Otho
                 else if (scores.White > scores.Black) whiteWins++;
                 else draws++;
                 
-                // Mise à jour rapide du plateau à la fin
+                // Mise ï¿½ jour rapide du plateau ï¿½ la fin
                 UpdateBoard();
                 await Task.Delay(100); 
             }
@@ -324,20 +324,20 @@ namespace Otho
             TrainButton.IsEnabled = false;
 
             var trainer = new Trainer();
-            int totalGames = 1000; // Augmenté à 1000 parties
+            int totalGames = 1000; // Augmentï¿½ ï¿½ 1000 parties
 
             StatusText.Text = "Starting Training (1000 games)...";
             
             var betterWeights = await Task.Run(async () => {
                 return await trainer.RunTraining(totalGames, (msg) => {
-                     // Renvoie vers le thread UI pour les mises à jour
+                     // Renvoie vers le thread UI pour les mises ï¿½ jour
                      this.DispatcherQueue.TryEnqueue(() => {
                          StatusText.Text = msg;
                      });
                 });
             });
 
-            // Met à jour les poids globaux
+            // Met ï¿½ jour les poids globaux
             OthelloAI.Weights = betterWeights;
             
             // Formatte les poids en code C# et sauvegarde
@@ -442,7 +442,7 @@ namespace Otho
                     else
                     {
                         var ellipse = new Ellipse();
-                        ellipse.Width = 36; // Taille augmentée légèrement, rentre dans 50x50 sans padding
+                        ellipse.Width = 36; // Taille augmentï¿½e lï¿½gï¿½rement, rentre dans 50x50 sans padding
                         ellipse.Height = 36;
                         ellipse.Fill = new SolidColorBrush(disk == Disk.Black ? Colors.Black : Colors.White);
                         
@@ -460,7 +460,7 @@ namespace Otho
 
             if (game.IsGameOver)
             {
-                // Détermine le vainqueur
+                // Dï¿½termine le vainqueur
                 string result;
                 if (scores.Black > scores.White) result = "Black Wins!";
                 else if (scores.White > scores.Black) result = "White Wins!";
